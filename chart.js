@@ -44,6 +44,7 @@ function drawFamilyChart(name) {
     {selector:'node.union',style:{'shape':'diamond','width':9,'height':9,'background-color':'#b09565','border-width':0,'label':''}},
     {selector:'edge',style:{'width':1.5,'line-color':'#9aaf9c','curve-style':'taxi','taxi-direction':'downward','taxi-turn':'50%','target-arrow-shape':'none'}}
   ],layout:{name:'breadthfirst',directed:true,spacingFactor:1.35,padding:45,fit:true,animate:false,nodeDimensionsIncludeLabels:true}});
+  if (familyCy.zoom() < .65) { familyCy.zoom(.65); familyCy.center(familyCy.getElementById(ids.get(name))); }
   familyCy.on('tap','node.person, node.focus',e=>{const newName=e.target.data('name');selected=newName;tab='tree';render();drawFamilyChart(newName);});
 }
 window.addEventListener('family-data-ready',()=>drawFamilyChart(chartFocus));
